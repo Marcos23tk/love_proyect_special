@@ -1,0 +1,88 @@
+# Amor Eterno - Docker Compose Configuration
+# Complete development and production environment
+
+version: '3.8'
+
+services:
+  # Main application
+  app:
+    build: .
+    container_name: amor-eterno-app
+    ports:
+      - "8080:80"
+    environment:
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_NAME=amor_eterno
+      - DB_USER=amor_user
+      - DB_PASS=amor_password
+      - DB_CHARSET=utf8mb4
+    depends_on:
+      - db
+    volumes:
+      - ./uploads:/var/www/html/uploads
+      - ./backups:/var/www/html/backups
+    networks:
+      - amor-network
+    restart: unless-stopped
+
+  # MySQL Database
+  db:
+    image: mysql:8.0
+    container_name: amor-eterno-db
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_password
+      - MYSQL_DATABASE=amor_eterno
+      - MYSQL_USER=amor_user
+      - MYSQL_PASSWORD=amor_password
+      - MYSQL_CHARSET=utf8mb4
+      - MYSQL_COLLATION=utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database_schema.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - amor-network
+    restart: unless-stopped
+    command: --default-authentication-plugin=mysql_native_password
+
+  # phpMyAdmin (optional, for database management)
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: amor-eterno-phpmyadmin
+    environment:
+      - PMA_HOST=db
+      - PMA_PORT=3306
+      - PMA_USER=amor_user
+      - PMA_PASSWORD=amor_password
+      - UPLOAD_LIMIT=10M
+    ports:
+      - "8081:80"
+    depends_on:
+      - db
+    networks:
+      - amor-network
+    restart: unless-stopped
+
+  # Redis (optional, for caching)
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: amor-eterno-redis
+  #   ports:
+  #     - "6379:6379"
+  #   volumes:
+  #     - redis_data:/data
+  #   networks:
+  #     - amor-network
+  #   restart: unless-stopped
+
+volumes:
+  db_data:
+    driver: local
+  # redis_data:
+  #   driver: local
+
+networks:
+  amor-network:
+    driver: bridge

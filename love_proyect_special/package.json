@@ -1,0 +1,74 @@
+{
+  "name": "amor-eterno",
+  "version": "1..0.0",
+  "description": "Una aplicación web romántica completa construida con PHP, JavaScript, CSS y HTML5",
+  "main": "index.html",
+  "scripts": {
+    "start": "php -S localhost:8000",
+    "dev": "php -S localhost:8000 -t .",
+    "build": "echo 'No build step required for this PHP application'",
+    "test": "echo 'No automated tests configured'",
+    "docker:build": "docker build -t amor-eterno .",
+    "docker:run": "docker run -p 8080:80 amor-eterno",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "pm2:start": "pm2 start ecosystem.config.js",
+    "pm2:stop": "pm2 stop ecosystem.config.js",
+    "pm2:restart": "pm2 restart ecosystem.config.js",
+    "pm2:delete": "pm2 delete ecosystem.config.js",
+    "backup": "php php/backup.php",
+    "install": "php php/install.php"
+  },
+  "keywords": [
+    "romantic",
+    "web-app",
+    "php",
+    "javascript",
+    "css",
+    "html5",
+    "love",
+    "memories",
+    "photos",
+    "messages"
+  ],
+  "author": "Amor Eterno Development Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/amor-eterno.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/amor-eterno/issues"
+  },
+  "homepage": "https://github.com/your-username/amor-eterno#readme",
+  "devDependencies": {
+    "prettier": "^3.0.0",
+    "eslint": "^8.0.0",
+    "stylelint": "^15.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "php": ">=7.4.0"
+  },
+  "os": [
+    "linux",
+    "darwin",
+    "win32"
+  ],
+  "config": {
+    "port": "8000",
+    "host": "localhost"
+  },
+  " Amor Eterno - Special Features": {
+    "love_messages": "Mensajes personalizados con tipos y estados de ánimo",
+    "photo_gallery": "Galería de fotos con categorías y favoritos",
+    "memory_book": "Libro de recuerdos con fechas y detalles",
+    "surprise_feature": "Contenido sorpresa personalizado",
+    "responsive_design": "Diseño adaptativo para todos los dispositivos",
+    "animations": "Animaciones suaves y efectos visuales románticos",
+    "api_driven": "Arquitectura API REST completa",
+    "database_mysql": "Base de datos MySQL con optimización",
+    "security_focused": "Enfoque en seguridad y validación",
+    "pwa_ready": "Preparado para Progressive Web App"
+  }
+}

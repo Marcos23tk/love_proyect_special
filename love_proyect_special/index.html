@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 Amor Eterno 💖</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="icon" href="img/heart.ico" type="image/x-icon">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-content">
+            <div class="heart-loader"></div>
+            <h2>Cargando tu sorpresa especial...</h2>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="main-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="heart-icon">💖</span>
+                <span>Amor Eterno</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active">Inicio</a>
+                <a href="#gallery" class="nav-link">Galería</a>
+                <a href="#messages" class="nav-link">Mensajes</a>
+                <a href="#memories" class="nav-link">Recuerdos</a>
+                <a href="#surprise" class="nav-link">Sorpresa</a>
+            </div>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <span class="typing-text"></span>
+                        <span class="cursor">|</span>
+                    </h1>
+                    <p class="hero-subtitle">Una experiencia única creada con todo mi amor</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="startExperience()">Comenzar Experiencia</button>
+                        <button class="btn btn-secondary" onclick="playMusic()">🎵 Música</button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="floating-hearts"></div>
+                    <div class="main-heart"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="section">
+            <div class="container">
+                <h2 class="section-title">Nuestra Galería de Amor</h2>
+                <div class="gallery-grid" id="gallery-grid">
+                    <!-- Photos loaded dynamically -->
+                </div>
+                <div class="gallery-upload">
+                    <input type="file" id="photo-upload" multiple accept="image/*" style="display: none;">
+                    <button class="btn btn-primary" onclick="document.getElementById('photo-upload').click()">
+                        📸 Agregar Fotos
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Messages Section -->
+        <section id="messages" class="section">
+            <div class="container">
+                <h2 class="section-title">Mensajes de Amor</h2>
+                <div class="messages-container">
+                    <div class="message-form">
+                        <h3>Escribe tu mensaje</h3>
+                        <form id="message-form">
+                            <div class="form-group">
+                                <label for="message-title">Título</label>
+                                <input type="text" id="message-title" placeholder="Mi amor por ti..." required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message-content">Mensaje</label>
+                                <textarea id="message-content" placeholder="Expresa lo que sientes..." required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="message-type">Tipo de mensaje</label>
+                                <select id="message-type">
+                                    <option value="love">💕 Amor</option>
+                                    <option value="gratitude">🙏 Gratitud</option>
+                                    <option value="promise">🤝 Promesa</option>
+                                    <option value="dream">💭 Sueño</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Enviar Mensaje 💌</button>
+                        </form>
+                    </div>
+                    <div class="messages-list" id="messages-list">
+                        <!-- Messages loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Memories Section -->
+        <section id="memories" class="section">
+            <div class="container">
+                <h2 class="section-title">Nuestros Recuerdos</h2>
+                <div class="timeline" id="timeline">
+                    <!-- Timeline items loaded dynamically -->
+                </div>
+                <div class="memory-form">
+                    <h3>Agregar un Recuerdo</h3>
+                    <form id="memory-form">
+                        <div class="form-group">
+                            <label for="memory-date">Fecha</label>
+                            <input type="date" id="memory-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="memory-title">Título</label>
+                            <input type="text" id="memory-title" placeholder="Nuestro primer beso..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="memory-description">Descripción</label>
+                            <textarea id="memory-description" placeholder="Cuéntame sobre ese momento especial..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Guardar Recuerdo 💭</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Surprise Section -->
+        <section id="surprise" class="section">
+            <div class="container">
+                <h2 class="section-title">Tu Sorpresa Especial</h2>
+                <div class="surprise-container">
+                    <div class="surprise-reveal">
+                        <button class="btn btn-special" onclick="revealSurprise()">🎁 Revelar Sorpresa</button>
+                    </div>
+                    <div class="surprise-content" id="surprise-content" style="display: none;">
+                        <!-- Surprise content loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Amor Eterno - Creado con todo mi corazón 💖</p>
+            <div class="footer-links">
+                <a href="#home">Inicio</a>
+                <a href="#gallery">Galería</a>
+                <a href="#messages">Mensajes</a>
+                <a href="#memories">Recuerdos</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Audio Element -->
+    <audio id="bg-music" loop>
+        <source src="audio/love-song.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Scripts -->
+    <script src="js/jquery.min.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/messages.js"></script>
+    <script src="js/memories.js"></script>
+    <script src="js/surprise.js"></script>
+</body>
+</html>
